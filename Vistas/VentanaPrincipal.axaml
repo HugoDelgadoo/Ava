@@ -1,0 +1,59 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1150" d:DesignHeight="680"
+        x:Class="AvaloniaExam.Views.MainWindow"
+        Title="Catalogo Biblioteca - Avalonia"
+        MinWidth="980" MinHeight="620">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="16" RowSpacing="10">
+    <Border Background="#F4F6F8" CornerRadius="10" Padding="12">
+      <WrapPanel ItemWidth="140" ItemHeight="36" VerticalAlignment="Center">
+        <TextBlock Text="Buscar titulo" VerticalAlignment="Center" Margin="0,8,8,0"/>
+        <TextBox x:Name="TxtBuscar" Width="230" Watermark="Ej: Don Quijote" Margin="0,0,10,0"/>
+
+        <TextBlock Text="Tipo" VerticalAlignment="Center" Margin="0,8,8,0"/>
+        <ComboBox x:Name="CbTipoFiltro" Width="150" SelectedIndex="0" Margin="0,0,10,0">
+          <ComboBoxItem Content="Todos"/>
+          <ComboBoxItem Content="Libro"/>
+          <ComboBoxItem Content="Audiolibro"/>
+        </ComboBox>
+
+        <Button Content="Buscar" Click="Buscar_Click" Margin="0,0,8,0"/>
+        <Button Content="Mostrar todo" Click="Refrescar_Click"/>
+      </WrapPanel>
+    </Border>
+
+    <WrapPanel Grid.Row="1">
+      <Button Content="Crear" Click="Crear_Click" Margin="0,0,8,0"/>
+      <Button Content="Editar" Click="Editar_Click" Margin="0,0,8,0"/>
+      <Button Content="Eliminar" Click="Eliminar_Click" Margin="0,0,8,0"/>
+      <Button Content="Anadir valoracion" Click="AnadirValoracion_Click" Margin="0,0,8,0"/>
+      <Button Content="Ver valoraciones" Click="VerValoraciones_Click" Margin="0,0,8,0"/>
+      <Button Content="Exportar CSV" Click="ExportarCsv_Click" Margin="0,0,8,0"/>
+      <Button Content="Importar CSV" Click="ImportarCsv_Click"/>
+    </WrapPanel>
+
+    <Border Grid.Row="2" Background="White" CornerRadius="10" BorderBrush="#D5D9DE" BorderThickness="1" Padding="8">
+      <DataGrid x:Name="GridArticulos"
+                AutoGenerateColumns="False"
+                IsReadOnly="True"
+                SelectionMode="Single"
+                GridLinesVisibility="All"
+                HeadersVisibility="All"
+                RowHeight="34">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="70"/>
+          <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="130"/>
+          <DataGridTextColumn Header="Titulo" Binding="{Binding Titulo}" Width="*"/>
+          <DataGridTextColumn Header="Anio" Binding="{Binding Anio}" Width="100"/>
+          <DataGridTextColumn Header="Adquisicion" Binding="{Binding FechaAdquisicion}" Width="140"/>
+          <DataGridTextColumn Header="Disponible" Binding="{Binding Disponible}" Width="110"/>
+          <DataGridTextColumn Header="Valoracion media" Binding="{Binding ValoracionMedia}" Width="140"/>
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+
+    <TextBlock Grid.Row="3" x:Name="TxtEstado" Foreground="#1E7E34" FontWeight="SemiBold"/>
+  </Grid>
+</Window>

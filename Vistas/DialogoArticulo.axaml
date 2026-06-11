@@ -1,0 +1,39 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaExam.Views.ArticuloDialog"
+        Width="520" Height="420" Title="Artículo">
+  <StackPanel Margin="12" Spacing="8">
+    <TextBlock Text="Tipo"/>
+    <ComboBox x:Name="CbTipo" SelectedIndex="0">
+      <ComboBoxItem Content="Libro"/>
+      <ComboBoxItem Content="Audiolibro"/>
+    </ComboBox>
+
+    <TextBlock Text="Título"/>
+    <TextBox x:Name="TxtTitulo"/>
+
+    <TextBlock Text="Año"/>
+    <TextBox x:Name="TxtAnio"/>
+
+    <TextBlock Text="Fecha adquisicion (yyyy-MM-dd)"/>
+    <TextBox x:Name="TxtFechaAdq"/>
+
+    <TextBlock Text="ISBN-10 (solo libro)"/>
+    <TextBox x:Name="TxtIsbn"/>
+
+    <CheckBox x:Name="ChkPrestado" Content="Prestado (solo libro)"/>
+
+    <TextBlock Text="Inicio disponibilidad (solo audiolibro)"/>
+    <TextBox x:Name="TxtInicioDisp"/>
+
+    <TextBlock Text="Fin disponibilidad (solo audiolibro)"/>
+    <TextBox x:Name="TxtFinDisp"/>
+
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Button Content="Guardar" Click="Guardar_Click"/>
+      <Button Content="Cancelar" Click="Cancelar_Click"/>
+    </StackPanel>
+
+    <TextBlock x:Name="TxtError" Foreground="IndianRed"/>
+  </StackPanel>
+</Window>

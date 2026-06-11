@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaExam.Views.ValoracionDialog"
+        Width="420" Height="300" Title="Añadir valoración">
+  <StackPanel Margin="12" Spacing="8">
+    <TextBlock Text="Nota (0-10)"/>
+    <TextBox x:Name="TxtNota"/>
+    <TextBlock Text="Usuario"/>
+    <TextBox x:Name="TxtUsuario"/>
+    <TextBlock Text="Comentario"/>
+    <TextBox x:Name="TxtComentario"/>
+    <TextBlock Text="Palabras clave"/>
+    <TextBox x:Name="TxtClaves"/>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Button Content="Guardar" Click="Guardar_Click"/>
+      <Button Content="Cancelar" Click="Cancelar_Click"/>
+    </StackPanel>
+    <TextBlock x:Name="TxtError" Foreground="IndianRed"/>
+  </StackPanel>
+</Window>
